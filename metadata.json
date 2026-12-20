@@ -1,0 +1,6 @@
+{
+  "name": "Masterni",
+  "description": "Bilingual JNV & NVS CBSE revision notes, chapter-wise practice quizzes, timed mock tests, JNVST entrance prep (Classes 6 & 9), and real-time learning progress tracker for Classes 4 to 12.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
