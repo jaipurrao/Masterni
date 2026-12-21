@@ -54,6 +54,7 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
   const [secondsLeft, setSecondsLeft] = useState(session.durationMinutes * 60);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [completedAttempt, setCompletedAttempt] = useState<TestAttempt | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect' | 'correct'>('all');
 
@@ -154,6 +155,37 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
       finalizeTest();
     }
   }, [isPractice, secondsLeft, completedAttempt, finalizeTest]);
+
+  // Keyboard arrow navigation between questions
+  useEffect(() => {
+    if (completedAttempt || confirmSubmitOpen || confirmExitOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'ArrowRight') {
+        setCurrentIndex((i) => Math.min(totalQuestions - 1, i + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setCurrentIndex((i) => Math.max(0, i - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [completedAttempt, confirmSubmitOpen, confirmExitOpen, totalQuestions]);
+
+  const handleRequestExit = () => {
+    if (!completedAttempt && liveStats.answeredCount > 0) {
+      setConfirmExitOpen(true);
+    } else {
+      onExit();
+    }
+  };
+
+  const handleRequestFinish = () => {
+    if (isPractice && liveStats.answeredCount === totalQuestions) {
+      finalizeTest();
+    } else {
+      setConfirmSubmitOpen(true);
+    }
+  };
 
   const handleSelectOption = (optionIdx: number) => {
     if (completedAttempt) return;
@@ -449,7 +481,7 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
           <div className="flex items-center gap-2 text-xs text-[#4A5568]">
             <button
               type="button"
-              onClick={onExit}
+              onClick={handleRequestExit}
               className="inline-flex items-center gap-1 font-medium text-[#14213D] hover:text-[#D96B16] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -513,7 +545,7 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
 
           <button
             type="button"
-            onClick={() => setConfirmSubmitOpen(true)}
+            onClick={handleRequestFinish}
             className="px-4 py-2 text-sm font-semibold text-white bg-[#D96B16] hover:bg-[#B8560D] rounded-lg whitespace-nowrap cursor-pointer"
           >
             {tText(UI_LABELS.submitTest, lang === 'both' ? 'en' : lang)}
@@ -579,7 +611,9 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
               <span aria-hidden="true">·</span>
               <span>{currentQuestion.difficulty}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">+{session.marksPerQuestion} mark</span>
+              <span className="font-mono tabular-nums">
+                +{session.marksPerQuestion} {lang === 'hi' ? 'अंक' : 'mark'}
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -593,7 +627,11 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
                 }`}
               >
                 <Flag className="w-3.5 h-3.5" />
-                <span>{flagged[currentQuestion.id] ? 'Marked' : 'Review'}</span>
+                <span>
+                  {flagged[currentQuestion.id]
+                    ? lang === 'hi' ? 'चिह्नित' : 'Marked'
+                    : lang === 'hi' ? 'समीक्षा' : 'Review'}
+                </span>
               </button>
 
               <button
@@ -606,7 +644,11 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
                 }`}
               >
                 {isCurrentBookmarked ? <BookmarkCheck className="w-3.5 h-3.5" /> : <Bookmark className="w-3.5 h-3.5" />}
-                <span>{isCurrentBookmarked ? 'Saved' : 'Save'}</span>
+                <span>
+                  {isCurrentBookmarked
+                    ? lang === 'hi' ? 'सहेजा' : 'Saved'
+                    : lang === 'hi' ? 'सहेजें' : 'Save'}
+                </span>
               </button>
             </div>
           </div>
@@ -739,7 +781,7 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
             ) : (
               <button
                 type="button"
-                onClick={() => setConfirmSubmitOpen(true)}
+                onClick={handleRequestFinish}
                 className="inline-flex items-center gap-1.5 px-5 py-2 text-sm font-semibold rounded-lg bg-[#D96B16] text-white hover:bg-[#B8560D] cursor-pointer"
               >
                 <span>{tText(UI_LABELS.finishReview, lang === 'both' ? 'en' : lang)}</span>
@@ -847,6 +889,45 @@ export function TestEngine({ session, onExit, onOpenChapterRevision }: TestEngin
                 className="px-4 py-2 text-sm font-semibold text-white bg-[#D96B16] hover:bg-[#B8560D] rounded-lg cursor-pointer"
               >
                 {tText(UI_LABELS.submitTest, lang === 'both' ? 'en' : lang)}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Accidental Exit Confirmation Dialog */}
+      {confirmExitOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#14213D]/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white border border-[#E5DEC9] rounded-xl max-w-md w-full p-6 space-y-5">
+            <div className="space-y-2">
+              <h2 className="font-display text-xl font-semibold text-[#14213D]">
+                {lang === 'hi' ? 'क्या आप बिना सबमिट किए बाहर निकलना चाहते हैं?' : 'Leave test without saving score?'}
+              </h2>
+              <p className="text-sm text-[#4A5568]">
+                {lang === 'hi'
+                  ? `आपने ${liveStats.answeredCount} प्रश्नों के उत्तर दिए हैं। अभी बाहर निकलने पर यह प्रयास सहेजा नहीं जाएगा।`
+                  : `You have answered ${liveStats.answeredCount} questions. Exiting now will discard this unsubmitted attempt.`}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setConfirmExitOpen(false)}
+                className="px-4 py-2 text-sm font-medium text-[#14213D] bg-[#FAF8F3] border border-[#E5DEC9] rounded-lg hover:bg-[#F4EFE4] cursor-pointer"
+              >
+                {lang === 'hi' ? 'टेस्ट में बने रहें' : 'Stay in Test'}
+              </button>
+              <button
+                type="button"
+                onClick={onExit}
+                className="px-4 py-2 text-sm font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] rounded-lg cursor-pointer"
+              >
+                {lang === 'hi' ? 'हाँ, बाहर निकलें' : 'Leave Test'}
               </button>
             </div>
           </div>

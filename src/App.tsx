@@ -23,7 +23,12 @@ type AppView =
   | { kind: 'mocks' }
   | { kind: 'jnvst' }
   | { kind: 'progress' }
-  | { kind: 'test'; session: ActiveTestSession; returnTo: Exclude<AppView, { kind: 'test' }> };
+  | {
+      kind: 'test';
+      sessionId: string;
+      session: ActiveTestSession;
+      returnTo: Exclude<AppView, { kind: 'test' }>;
+    };
 
 function parseHashToView(fallbackGrade: GradeNumber): { view: Exclude<AppView, { kind: 'test' }>; grade?: GradeNumber } {
   const hash = window.location.hash.replace(/^#\/?/, '').trim();
@@ -83,16 +88,20 @@ function MasterniShell() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Listen to browser back/forward hash navigation
+  // Listen to browser back/forward hash & popstate navigation
   useEffect(() => {
-    const onHashChange = () => {
+    const syncFromUrl = () => {
       const parsed = parseHashToView(state.activeClass);
       if (parsed.grade) setActiveClass(parsed.grade);
       setView(parsed.view);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, [state.activeClass, setActiveClass]);
 
   const navigateView = (next: Exclude<AppView, { kind: 'test' }>, gradeOverride?: GradeNumber) => {
@@ -119,6 +128,7 @@ function MasterniShell() {
   const launchMockTest = (mock: MockTestConfig, returnTo: Exclude<AppView, { kind: 'test' }>) => {
     setView({
       kind: 'test',
+      sessionId: `${mock.id}-${Date.now()}`,
       returnTo,
       session: {
         mode: mock.category === 'jnvst-6' || mock.category === 'jnvst-9' ? 'jnvst-mock' : 'cbse-mock',
@@ -143,6 +153,7 @@ function MasterniShell() {
   ) => {
     setView({
       kind: 'test',
+      sessionId: `${chapter.id}-${timed ? 'timed' : 'practice'}-${Date.now()}`,
       returnTo,
       session: {
         mode: timed ? 'chapter-timed' : 'chapter-practice',
@@ -172,6 +183,7 @@ function MasterniShell() {
 
     setView({
       kind: 'test',
+      sessionId: `${exam}-${sectionName}-${Date.now()}`,
       returnTo: { kind: 'jnvst' },
       session: {
         mode: 'chapter-practice',
@@ -349,6 +361,7 @@ function MasterniShell() {
 
         {view.kind === 'test' && (
           <TestEngine
+            key={view.sessionId}
             session={view.session}
             onExit={() => navigateView(view.returnTo)}
             onOpenChapterRevision={openChapterById}
@@ -362,7 +375,9 @@ function MasterniShell() {
           <div className="space-y-1">
             <p className="font-display text-base font-semibold text-[#14213D]">Masterni</p>
             <p>
-              JNV & NVS CBSE NCERT Revision Companion · Classes 4 to 12 & JNVST Entrance Prep
+              {state.language === 'hi'
+                ? 'JNV एवं NVS CBSE NCERT रिवीज़न साथी · कक्षा 4 से 12 और JNVST प्रवेश तैयारी'
+                : 'JNV & NVS CBSE NCERT Revision Companion · Classes 4 to 12 & JNVST Entrance Prep'}
             </p>
           </div>
 
@@ -372,21 +387,21 @@ function MasterniShell() {
               onClick={() => navigateView({ kind: 'classes', subjectId: null })}
               className="hover:text-[#14213D] cursor-pointer"
             >
-              Classes 4–12
+              {state.language === 'hi' ? 'कक्षा 4–12' : 'Classes 4–12'}
             </button>
             <button
               type="button"
               onClick={() => navigateView({ kind: 'mocks' })}
               className="hover:text-[#14213D] cursor-pointer"
             >
-              Mock Tests
+              {state.language === 'hi' ? 'मॉक टेस्ट' : 'Mock Tests'}
             </button>
             <button
               type="button"
               onClick={() => navigateView({ kind: 'jnvst' })}
               className="hover:text-[#14213D] cursor-pointer"
             >
-              JNVST Prep
+              {state.language === 'hi' ? 'JNVST तैयारी' : 'JNVST Prep'}
             </button>
             <a
               href={MASTER_YOUTUBE_CONFIG.channelUrl}
@@ -394,7 +409,16 @@ function MasterniShell() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 hover:text-[#D96B16]"
             >
-              <span>YouTube Channel</span>
+              <span>{MASTER_YOUTUBE_CONFIG.channelHandle}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={MASTER_YOUTUBE_CONFIG.playlistsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-[#D96B16]"
+            >
+              <span>{state.language === 'hi' ? 'प्लेलिस्ट' : 'Playlists'}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>

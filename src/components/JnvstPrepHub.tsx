@@ -181,13 +181,19 @@ export function JnvstPrepHub({ onStartMock, onStartQuickSectionDrill }: JnvstPre
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5568] tabular-nums">
-                  <span>{mock.questions.length} Questions</span>
+                  <span>
+                    {mock.questions.length} {lang === 'hi' ? 'प्रश्न' : 'Questions'}
+                  </span>
                   <span aria-hidden="true">·</span>
-                  <span>{mock.totalMarks} Marks</span>
+                  <span>
+                    {mock.totalMarks} {lang === 'hi' ? 'अंक' : 'Marks'}
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>{mock.durationMinutes} min</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#15803D] font-medium">No Negative Marking</span>
+                  <span className="text-[#15803D] font-medium">
+                    {lang === 'hi' ? 'कोई ऋणात्मक अंकन नहीं' : 'No Negative Marking'}
+                  </span>
                 </div>
                 <h3 className="font-display text-xl font-semibold text-[#14213D]">
                   {tText(mock.title, lang)}

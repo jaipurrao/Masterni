@@ -102,19 +102,21 @@ export function ChapterRevisionStudio({
             </p>
           </header>
 
-          {/* Masterni YouTube Lesson Drawer */}
+          {/* Masterni (@TheMasterNI) YouTube Lesson Drawer */}
           <div className="bg-white border border-[#E5DEC9] rounded-xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[#4A5568]">
-                  {lang === 'hi' ? 'Masterni YouTube वीडियो पाठ' : 'Masterni YouTube Lesson Companion'}
+                  {lang === 'hi'
+                    ? 'Masterni (@TheMasterNI) YouTube वीडियो पाठ'
+                    : 'Masterni (@TheMasterNI) YouTube Lesson Companion'}
                 </p>
                 <h2 className="font-display text-lg font-semibold text-[#14213D]">
                   {tText(chapter.title, lang)} — {lang === 'hi' ? 'पूर्ण व्याख्या' : 'Concept Walkthrough'}
                 </h2>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {videoLink.embedUrl && (
                   <button
                     type="button"
@@ -122,7 +124,11 @@ export function ChapterRevisionStudio({
                     className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E5DEC9] bg-[#FAF8F3] text-[#14213D] hover:border-[#14213D] whitespace-nowrap cursor-pointer"
                   >
                     <PlayCircle className="w-4 h-4 text-[#D96B16]" />
-                    <span>{showVideoPanel ? 'Hide Player' : 'Play Inside App'}</span>
+                    <span>
+                      {showVideoPanel
+                        ? lang === 'hi' ? 'वीडियो छिपाएँ' : 'Hide Player'
+                        : lang === 'hi' ? 'यहीं चलाएँ' : 'Play Inside App'}
+                    </span>
                   </button>
                 )}
                 <a
@@ -135,6 +141,15 @@ export function ChapterRevisionStudio({
                   <span>{tText(UI_LABELS.watchVideo, lang === 'both' ? 'en' : lang)}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+                <a
+                  href={videoLink.playlistsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#E5DEC9] bg-[#FAF8F3] text-[#14213D] hover:border-[#14213D] whitespace-nowrap"
+                >
+                  <span>{lang === 'hi' ? 'प्लेलिस्ट देखें' : 'All Playlists'}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 
@@ -142,7 +157,7 @@ export function ChapterRevisionStudio({
               <div className="aspect-video w-full rounded-lg overflow-hidden bg-[#14213D]">
                 <iframe
                   src={videoLink.embedUrl}
-                  title={`Masterni lesson: ${chapter.title.en}`}
+                  title={`@TheMasterNI lesson: ${chapter.title.en}`}
                   className="w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -152,8 +167,8 @@ export function ChapterRevisionStudio({
 
             <p className="text-xs text-[#4A5568]">
               {lang === 'hi'
-                ? `यूट्यूब खोज विषय: "${videoLink.searchQuery}" — वीडियो देखने के बाद नीचे दिए नोट्स और क्विज़ हल करें।`
-                : `Topic query: "${videoLink.searchQuery}" — Watch the explanation on Masterni, then complete the quick quiz below to record your score.`}
+                ? `@TheMasterNI चैनल में खोज विषय: "${videoLink.searchQuery}" — वीडियो देखने के बाद नीचे दिए नोट्स और क्विज़ हल करें।`
+                : `Searches directly on @TheMasterNI for "${videoLink.searchQuery}" — watch the lesson, then complete the real-time quiz to record your score.`}
             </p>
           </div>
 

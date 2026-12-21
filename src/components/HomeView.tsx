@@ -84,7 +84,7 @@ export function HomeView({
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14213D] hover:text-[#D96B16] whitespace-nowrap"
               >
                 <PlayCircle className="w-4 h-4 text-[#D96B16]" />
-                <span>{lang === 'hi' ? 'Masterni YouTube चैनल' : 'Masterni on YouTube'}</span>
+                <span>{lang === 'hi' ? '@TheMasterNI यूट्यूब चैनल' : '@TheMasterNI on YouTube'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, PlayCircle, Search, Timer } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../context/ProgressContext';
 import { GRADE_BANDS } from '../data/curriculumRegistry';
 import { getSubjectsByGrade } from '../data/richContentBank';
@@ -29,6 +29,15 @@ export function SyllabusHub({
   const [streamFilter, setStreamFilter] = useState<'all' | StreamId>('all');
   const [termFilter, setTermFilter] = useState<'all' | 1 | 2>('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setStreamFilter('all');
+  }, [selectedGrade]);
+
+  useEffect(() => {
+    setTermFilter('all');
+    setSearchQuery('');
+  }, [selectedGrade, selectedSubjectId]);
 
   const gradeSubjects = useMemo(() => getSubjectsByGrade(selectedGrade), [selectedGrade]);
   const hasStreams = selectedGrade === 11 || selectedGrade === 12;
