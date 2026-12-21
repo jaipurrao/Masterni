@@ -315,7 +315,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     try {
       const parsed = JSON.parse(rawJson) as Partial<StudentProgressState>;
       if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.testAttempts)) {
-        return { ok: false, error: 'Invalid Masterni backup file format.' };
+        return { ok: false, error: 'Invalid TheMasterNI backup file format.' };
       }
       const validGrade = [4, 5, 6, 7, 8, 9, 10, 11, 12].includes(Number(parsed.activeClass))
         ? (Number(parsed.activeClass) as GradeNumber)

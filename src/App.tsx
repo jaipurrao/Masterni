@@ -373,7 +373,7 @@ function MasterniShell() {
       <footer className="border-t border-[#E5DEC9] bg-white/60 mt-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#4A5568]">
           <div className="space-y-1">
-            <p className="font-display text-base font-semibold text-[#14213D]">Masterni</p>
+            <p className="font-display text-base font-semibold text-[#14213D]">TheMasterNI</p>
             <p>
               {state.language === 'hi'
                 ? 'JNV एवं NVS CBSE NCERT रिवीज़न साथी · कक्षा 4 से 12 और JNVST प्रवेश तैयारी'

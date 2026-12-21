@@ -9,7 +9,7 @@
  * https://www.youtube.com/@TheMasterNI for that class, subject, and chapter topic.
  */
 export const MASTER_YOUTUBE_CONFIG = {
-  channelName: 'Masterni',
+  channelName: 'TheMasterNI',
   channelHandle: '@TheMasterNI',
   channelUrl: 'https://www.youtube.com/@TheMasterNI',
   playlistsUrl: 'https://www.youtube.com/@TheMasterNI/playlists',

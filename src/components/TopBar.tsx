@@ -36,7 +36,7 @@ export function TopBar({ activeRoute, onNavigate, onQuickMock }: TopBarProps) {
           onClick={() => handleNavClick('home')}
           className="font-display text-2xl font-bold tracking-tight text-[#14213D] hover:text-[#D96B16] whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Masterni
+          TheMasterNI
         </button>
 
         {/* Zone 2: 4 concise single-line text nav links */}

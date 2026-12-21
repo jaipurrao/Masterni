@@ -102,14 +102,14 @@ export function ChapterRevisionStudio({
             </p>
           </header>
 
-          {/* Masterni (@TheMasterNI) YouTube Lesson Drawer */}
+          {/* TheMasterNI (@TheMasterNI) YouTube Lesson Drawer */}
           <div className="bg-white border border-[#E5DEC9] rounded-xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-[#4A5568]">
                   {lang === 'hi'
-                    ? 'Masterni (@TheMasterNI) YouTube वीडियो पाठ'
-                    : 'Masterni (@TheMasterNI) YouTube Lesson Companion'}
+                    ? 'TheMasterNI (@TheMasterNI) YouTube वीडियो पाठ'
+                    : 'TheMasterNI (@TheMasterNI) YouTube Lesson Companion'}
                 </p>
                 <h2 className="font-display text-lg font-semibold text-[#14213D]">
                   {tText(chapter.title, lang)} — {lang === 'hi' ? 'पूर्ण व्याख्या' : 'Concept Walkthrough'}

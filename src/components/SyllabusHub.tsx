@@ -267,8 +267,8 @@ export function SyllabusHub({
           </h1>
           <p className="text-sm text-[#4A5568] max-w-2xl">
             {lang === 'hi'
-              ? 'अध्याय-वार नोट्स, Masterni यूट्यूब पाठ और रियल-टाइम अभ्यास क्विज़ खोलने के लिए किसी भी विषय का चयन करें।'
-              : 'Choose a subject to open structured bilingual NCERT revision notes, linked Masterni YouTube lessons, and chapter quizzes.'}
+              ? 'अध्याय-वार नोट्स, TheMasterNI यूट्यूब पाठ और रियल-टाइम अभ्यास क्विज़ खोलने के लिए किसी भी विषय का चयन करें।'
+              : 'Choose a subject to open structured bilingual NCERT revision notes, linked TheMasterNI YouTube lessons, and chapter quizzes.'}
           </p>
         </div>
 

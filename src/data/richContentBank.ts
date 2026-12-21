@@ -850,8 +850,8 @@ function buildChapterNotes(
     overview:
       override?.overview ??
       b(
-        `Chapter ${ch.num} (${ch.en}) in ${subject.bookTitle.en} builds essential Class ${subject.classNum} mastery across ${ch.focusEn}. Watch the linked Masterni explanation first, review the key takeaways below, and test your retention with the real-time chapter quiz.`,
-        `${subject.bookTitle.hi} का अध्याय ${ch.num} (${ch.hi}) आपको ${ch.focusHi} की स्पष्ट समझ देता है। पहले Masterni का वीडियो पाठ देखें, नीचे दिए मुख्य बिंदु दोहराएँ और फिर रियल-टाइम अभ्यास क्विज़ से अपनी तैयारी जाँचें।`
+        `Chapter ${ch.num} (${ch.en}) in ${subject.bookTitle.en} builds essential Class ${subject.classNum} mastery across ${ch.focusEn}. Watch the linked TheMasterNI explanation first, review the key takeaways below, and test your retention with the real-time chapter quiz.`,
+        `${subject.bookTitle.hi} का अध्याय ${ch.num} (${ch.hi}) आपको ${ch.focusHi} की स्पष्ट समझ देता है। पहले TheMasterNI का वीडियो पाठ देखें, नीचे दिए मुख्य बिंदु दोहराएँ और फिर रियल-टाइम अभ्यास क्विज़ से अपनी तैयारी जाँचें।`
       ),
     keyPoints:
       override?.keyPoints ?? [

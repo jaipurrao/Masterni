@@ -102,7 +102,7 @@ export function HomeView({
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center p-8 text-center font-display text-xl text-[#14213D]">
-                  Masterni · Classes 4–12 CBSE & JNVST
+                  TheMasterNI · Classes 4–12 CBSE & JNVST
                 </div>
               )}
             </div>
@@ -158,7 +158,7 @@ export function HomeView({
             <p className="text-sm text-[#4A5568]">
               {lang === 'hi'
                 ? 'हर कक्षा में NCERT विषय, द्विभाषी रिवीज़न नोट्स, वीडियो लिंक और अभ्यास टेस्ट उपलब्ध हैं।'
-                : 'Every grade includes NCERT subjects, bilingual revision sheets, Masterni lesson links, and live quizzes.'}
+                : 'Every grade includes NCERT subjects, bilingual revision sheets, TheMasterNI lesson links, and live quizzes.'}
             </p>
           </div>
           <button
